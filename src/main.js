@@ -129,12 +129,17 @@ const setupDev = () => {
   if(window.location.pathname == "/dev") {
     el('dev').style.display = "flex"
     el('devSpriteBank').value = "2C"
-    el('devSpriteAddress').value = "00"
+    el('devSpriteAddress').value = "0000"
     el('devShowSprite').addEventListener('click', async () => {
-      // TODO offset
-      let section = rom.bytes.slice(TEMPLATE_START, TEMPLATE_END)
-      let blob = new Blob([await gbToPng(section)], {type:"image/png"})
-      el('devShownSprite').src = window.URL.createObjectURL(blob)
+      el('devShownSprite').src = null
+      try{
+        let bank = parseInt(el('devSpriteBank').value, 16)
+        let address = parseInt(el('devSpriteAddress').value, 16)
+        let offset = bank * 0x4000 + address
+        let section = rom.bytes.slice(offset, offset + 32)
+        let blob = new Blob([await gbToPng(section, 1)], {type:"image/png"})
+        el('devShownSprite').src = window.URL.createObjectURL(blob)
+      } catch {}
     })
   }
 }

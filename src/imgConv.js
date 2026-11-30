@@ -41,9 +41,7 @@ export const pngToGb = async (buffer) => {
   return new Uint8Array(result)
 }
 
-export const gbToPng = async (arr) => {
-  let width = 256
-  let cols = width / spriteWidth
+export const gbToPng = async (arr, cols=32) => {
   let rows = arr.length / 2 / spriteHeight / cols
   let height = rows * spriteHeight
   if(rows != Math.floor(rows))
@@ -64,7 +62,7 @@ export const gbToPng = async (arr) => {
     }
   }
   let data = new Uint8Array(new Uint32Array(result).buffer)
-  let image = new Image(width, height, data, { kind: 'RGBA' })
+  let image = new Image(cols * spriteWidth, height, data, { kind: 'RGBA' })
   return new Uint8Array(await image.toBuffer('image/png'))
 }
 
